@@ -103,7 +103,7 @@ jobs:
         run: python3 scripts/clean_install_ci.py --revision "$CLEAN_INSTALL_REVISION"
       - name: Preserve image compliance evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: s05a-image-evidence-${{ github.event_name }}
           path: ${{ runner.temp }}/s05a-evidence
@@ -142,7 +142,7 @@ jobs:
         run: sh scripts/run_s05c_experiment.sh
       - name: Preserve honest experiment outcome and inputs
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: s05c-experiment-${{ github.sha }}
           retention-days: 14
